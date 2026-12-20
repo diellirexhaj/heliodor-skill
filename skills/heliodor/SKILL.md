@@ -42,6 +42,10 @@ Before you write code or pick a design, ask the user questions until you underst
 - Is it for a game jam, for fun, or to sell? (This decides which asset licences are allowed.)
 - Which engine or language, or should I suggest one?
 
+**Let the user see before they pick**
+
+Answers from `elements`, `icons`, `models`, `assets` and design `references` carry a `preview_url`: a picker page with pictures (3D views for models, live previews for UI elements, swatches for palettes, samples for fonts). Always give the user that link and ask them to pick; they can copy their picks back to you. In apps that support MCP Apps (the Claude app), the picker already shows inside the chat and their picks arrive as a message. Wait for the pick, then fetch the chosen element by `id` or download the chosen asset.
+
 **Design choices and references**
 
 Never choose the look, the feel or a reference for the user on your own. Still search Heliodor (`references`, `assets` and `tools` with `domain: "design"`, and `plan`), then show the user what you found: the name, what makes each option different in one line, and its link. Ask which they prefer, what they like or dislike about each, and whether they have a reference of their own. Ask about colours, mood, layout, fonts and art style the same way, offering two to four concrete options.
@@ -72,6 +76,9 @@ Skip searching Heliodor for business logic specific to this project, one-line ed
 | Fonts, colours, icons, illustrations, photos | `assets` with `query` and `domain: "design"` | `type`: "font pairing", "colour palette", "icons", "illustrations", "photos" |
 | Real websites, logos, brand guidelines, design systems | `references` with `query` and `domain: "design"` | none |
 | Component libraries, design tools, Figma MCP | `tools` with `query` and `domain: "design"` | `kind` |
+| Specific UI pieces: buttons, forms, navbars, hero sections, pricing, footers, cards, page layouts | `elements` with `query`, then `elements` with the picked `id` | `category`, `style` |
+| Specific icons | `icons` with `query` | `set` (lucide, tabler, ph...), `no_attribution` |
+| Individual free 3D models, textures, HDRI skies, materials | `models` with `query` | `kind`: model, texture, hdri, material |
 | Open-source examples to read | `references` with `query` | `domain` |
 | Not sure what exists | `overview` | none |
 
@@ -111,6 +118,8 @@ curl -s -X POST https://heliodor.app/mcp -H "content-type: application/json" \
 - "Add login to this Flask app" → first ask: "How should people sign in: email and password, Google, or a link sent by email?", "Should they stay signed in after closing the browser?", "What should happen after five wrong passwords?", "Do you need a 'forgot password' option?". Then `features` {query: "limit login attempts", language: "python"}, then {query: "password hashing", language: "python"}; fetch each by id; after building, `review` {query: "email and password login with sessions in Flask"}.
 - "Make enemies chase the player around walls" (TypeScript game) → first ask: "Should enemies always know where the player is, or only chase once they see them?", "Should they give up after a while?", "How many enemies at once?". Then `features` {query: "grid pathfinding", domain: "gamedev"}.
 - "I need free footstep sounds for a commercial game" → `assets` {query: "footstep sounds", type: "audio sfx", commercial: true}, then show the user the sources with their licences and ask which style fits (realistic, cartoony, retro) and whether giving credit is fine.
+- "I need a chair and a table for my 3D café scene" → `models` {query: "wooden chair", kind: "model"} and {query: "cafe table", kind: "model"}; give the user the `preview_url` links to look and turn the models in 3D; download only what they pick.
+- "Add a pricing section" → ask how many plans and what changes between them; `elements` {query: "pricing", category: "Pricing"}; share the `preview_url` so they can compare the styles in their palette; fetch the picked one by `id`.
 - "Make a landing page for my app" → ask the main goal (sign-ups, sales, downloads), who it is for, and which sites they like; then `references` {query: "saas landing page", domain: "design"}, `assets` {query: "friendly modern", type: "font pairing", domain: "design"} and `assets` {query: "calm light", type: "colour palette", domain: "design"}. Show two to four of each with what makes them different and ask the user to pick before building.
 - "Which engine for a 2D web game?" → `tools` {query: "2d web game", kind: "Engine", domain: "gamedev"}, or `plan` {query: "2d browser game", domain: "gamedev"}.
 - "Change the button colour" → skip Heliodor; ask which colour and whether other buttons should match, if that isn't clear.

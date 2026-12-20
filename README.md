@@ -8,6 +8,7 @@ You get a skill and an MCP server in one install:
 - **14 playbooks**: the order of work for common builds, with what "done" means at each step. [Browse them](https://heliodor.app/playbooks)
 - **57 security review checks** for what AI agents most often miss. [See the list](https://heliodor.app/security-review-checks)
 - **Design references**: font pairings, colour palettes with contrast checked, real websites to learn from, logo and brand guidelines, design systems, inspiration galleries, icons, illustrations, photos and design tools. Your agent shows you the options and you choose. [See the design library](https://heliodor.app/design-references)
+- **Visual picker**: UI elements (buttons, forms, navbars, hero sections, pricing, footers, cards, full page layouts), specific icons, and individual free 3D models, textures and HDRIs come with a picker page full of previews, including 3D views. In the Claude app the picker shows right in the chat. You pick; the agent builds with your choice.
 - **Game development**: tested game systems (game loop, pathfinding, collision, seeded random, procedural generation, saves and more), game playbooks, game review checks, engines and tools, and game asset sources with what each licence allows. [See the game library](https://heliodor.app/game-dev)
 
 Free, no account, no API key.
