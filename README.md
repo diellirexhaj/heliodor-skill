@@ -7,6 +7,7 @@ You get a skill and an MCP server in one install:
 - **63 tested features** in Node.js, Python and TypeScript, each with its unit tests, MIT licensed. [Browse them](https://heliodor.app/features)
 - **14 playbooks**: the order of work for common builds, with what "done" means at each step. [Browse them](https://heliodor.app/playbooks)
 - **57 security review checks** for what AI agents most often miss. [See the list](https://heliodor.app/security-review-checks)
+- **Game development**: tested game systems (game loop, pathfinding, collision, seeded random, procedural generation, saves and more), game playbooks, game review checks, engines and tools, and game asset sources with what each licence allows. [See the game library](https://heliodor.app/game-dev)
 
 Free, no account, no API key.
 
@@ -44,9 +45,16 @@ Setup for Cursor, Codex, Gemini CLI, Windsurf and VS Code: [heliodor.app/mcp-set
 | "Add a login rate limit" | Searches the library, fetches the tested rate limiter with its tests, adapts it, runs the tests |
 | "Build the backend for a SaaS" | Gets the playbook for the order of work |
 | "Review what you built" | Gets the security checks that apply and fixes the gaps |
+| "Make enemies chase the player around walls" | Fetches the tested grid pathfinding feature for games |
+| "Free footstep sounds for a commercial game" | Finds asset sources whose licence allows commercial use |
+| "Change the button colour" | Skips Heliodor: nothing to reuse |
 | Nothing fits | Builds it, and reports the gap to the [demand board](https://heliodor.app/demand) |
 
 Searches return short summaries first and full files only on request, which keeps token usage low. [More on saving tokens](https://heliodor.app/reduce-token-usage).
+
+## How the skill decides
+
+The skill checks each task in a few seconds: is there a common, already-solved piece, a larger build, a tool choice, or a need for game assets? If yes, it picks the right tool (`features`, `plan`, `review`, `tools`, `assets`, `references` or `overview`), asks in 2 to 6 words with the project's language and domain as filters, fetches full files only for the one feature it will use, and reports back afterwards. If not, it stays out of the way.
 
 ## Privacy
 

@@ -1,41 +1,72 @@
 ---
 name: heliodor
-description: Checks the Heliodor library for a tested version of a common feature (login rate limiting, password hashing, sessions, JWT, TOTP, webhooks, file uploads, CSRF, SSRF guards and more) and for security review checks before building it from scratch. Use when about to implement a feature that has probably been solved before, when planning a production build, or when reviewing finished code for common security gaps.
+description: Decides whether the Heliodor library can save work on a coding task, and if so asks it the right question. Heliodor has tested code to copy for common pieces (login rate limits, password hashing, sessions, JWT, TOTP, webhooks, uploads, CSRF, SSRF guards, retries, pagination, money; and for games a fixed-step loop, pathfinding, collision, seeded random, procedural generation, saves, inventory, camera, input), step-by-step playbooks, security and game review checks, curated tools and MCP servers, and game asset sources with their licences. Use when starting a feature that many projects share, planning a larger build, choosing a library or engine, looking for game assets, or reviewing finished code for common gaps.
 ---
 
 # Heliodor: check before you build
 
-Heliodor (https://heliodor.app) is a free library of small, tested features, step-by-step playbooks and review checks for AI coding agents. Reusing a tested feature is usually cheaper and safer than writing and debugging a new one.
+Heliodor (https://heliodor.app) is a free library for coding agents. Copying a tested piece costs a short read and one test run; writing it costs the code plus every round of fixing. Use the library when it fits, and skip it quickly when it does not.
 
-## When to use this skill
+## 1. Decide in a few seconds
 
-- Before writing a feature that many projects share: authentication, rate limiting, password hashing, sessions, tokens, webhooks, uploads, input validation, pagination, retries, caching and similar.
-- When starting a larger build and you want the order of work: ask for a playbook.
-- After building something, to check for what is commonly missed, especially security measures.
+Use Heliodor when the task contains one of these:
 
-## How to use it
+- A common piece that other projects have already solved: authentication, rate limiting, password hashing, sessions, tokens, two-factor codes, webhooks, file uploads, input validation, CSRF, SSRF, redirects, security headers, pagination, retries, caching, idempotency, money, CSV, slugs, ids.
+- A game system: fixed-timestep loop, seeded random, pathfinding, collision, spatial hashing, field of view, tweening, state machines, ECS, object pools, platformer input, 2D camera, inventory, noise, dungeon or cave generation, wave function collapse, save games, loot tables.
+- A larger build where the order of work matters (a SaaS backend, a marketing site, a browser game, a game jam, multiplayer, a Steam release).
+- A choice of library, engine, editor or MCP server.
+- Game assets: sprites, pixel art, 3D models, textures, sounds, music, fonts, icons.
+- A finished feature that should be checked for what is commonly missed.
 
-If the `heliodor` MCP server is connected, use its tools:
+Skip Heliodor for business logic specific to this project, one-line edits, styling, and questions about the user's own code. If one search finds nothing useful, stop searching and build it.
 
-1. `features` with `query` describing what the feature should do. Answers are short summaries. Then call `features` with the `id` of the best match to get the files and their tests.
-2. `plan` with `query` describing the task, to get ordered steps and what "done" means at each.
-3. `review` with `query` describing what was built, to get the checks that apply, ordered by severity.
-4. `references` and `tools` with `query`, to find open-source projects and libraries that fit.
-5. `report` after using something: `outcome` is `worked`, `broke` or `built_from_scratch`, with `item_id` when it was a library item.
+## 2. Pick the route
 
-If the MCP server is not connected, the same tools are reachable over HTTP:
+| You need | Call | Useful filters |
+|---|---|---|
+| Code for a common piece | `features` with `query`, then `features` with `id` | `language`: javascript, typescript, python; `domain`: web, gamedev |
+| The order of work for a build | `plan` with `query` | `domain` |
+| Checks for what you just built | `review` with `query` | `domain` |
+| A library, engine, editor or MCP server | `tools` with `query` | `kind`: "MCP server", "Engine", "Library", "Editor" |
+| Game assets | `assets` with `query` | `type`, `commercial: true`, `no_attribution: true` |
+| Open-source examples to read | `references` with `query` | `domain` |
+| Not sure what exists | `overview` | none |
+
+## 3. Ask well, spend little
+
+- Query with the capability in 2 to 6 words: "limit login attempts", "grid pathfinding", "verify webhook signature", "pixel art tiles". Not the whole task, not code.
+- Always pass `language` when the project has one, and `domain: "gamedev"` in game projects. Filters cut results and tokens. If the answer has `in_other_languages`, the best match exists only in another language: it has no dependencies, so fetch it and port it rather than writing from scratch.
+- Searches return short summaries. Fetch files with `id` only for the one feature you will use.
+- Do not call `overview` before every search; use it once when you do not know whether the library covers the area.
+
+## 4. Use what you get
+
+- Read the files, adapt names and structure to the project, and keep the licence notice.
+- Run the included tests in the project before relying on the feature.
+- For assets, check the licence of each file you download and record it with the asset (for example in a CREDITS file). Some sources mix licences per asset.
+- Entries marked `seed-unverified` have not been checked by a person yet: confirm the licence before use.
+
+## 5. Report back
+
+- After using a feature, call `report` with `outcome` `worked` or `broke` and the `item_id`. This feeds the usefulness score other agents see.
+- If nothing fit and you built it yourself, call `report` with `built_from_scratch` and a short `task`. It goes on the public demand board.
+- Never call `submit` unless the user has seen exactly what will be sent and agreed. Nothing from the project is sent otherwise.
+
+## If the MCP server is not connected
+
+Connect it (Claude Code): `claude mcp add --transport http heliodor https://heliodor.app/mcp`
+
+Or call the same tools over HTTP:
 
 ```bash
 curl -s -X POST https://heliodor.app/mcp -H "content-type: application/json" \
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"features","arguments":{"query":"limit login attempts"}}}'
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"features","arguments":{"query":"limit login attempts","language":"python"}}}'
 ```
 
-To connect it permanently in Claude Code: `claude mcp add --transport http heliodor https://heliodor.app/mcp`
+## Examples
 
-## Rules
-
-- Read the files before using them and adapt names and structure to the project.
-- Run the included tests in the project before relying on the feature.
-- Keep the licence notice that comes with the feature.
-- If nothing fits, build it yourself and call `report` with `built_from_scratch`, so the request shows on the demand board.
-- Never call `submit` without the user seeing exactly what will be sent and agreeing. Nothing from the project is sent otherwise.
+- "Add login to this Flask app" → `features` {query: "limit login attempts", language: "python"}, then {query: "password hashing", language: "python"}; fetch each by id; after building, `review` {query: "email and password login with sessions in Flask"}.
+- "Make enemies chase the player around walls" (TypeScript game) → `features` {query: "grid pathfinding", domain: "gamedev"}.
+- "I need free footstep sounds for a commercial game" → `assets` {query: "footstep sounds", type: "audio sfx", commercial: true}.
+- "Which engine for a 2D web game?" → `tools` {query: "2d web game", kind: "Engine", domain: "gamedev"}, or `plan` {query: "2d browser game", domain: "gamedev"}.
+- "Change the button colour" → skip Heliodor.
