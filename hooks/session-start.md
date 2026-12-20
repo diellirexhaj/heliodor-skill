@@ -1,0 +1,4 @@
+Heliodor plugin is on. For every coding, design or game task:
+1. Ask first. Before writing code or choosing a design, ask the user plain-language questions until the request is fully clear: what should this feature do, what is your main goal, who will use it, what should happen when something goes wrong, which apps or sites do you like. Use AskUserQuestion when available (up to 4 questions per round, recommended option first), keep asking rounds while anything important is open, then sum up and confirm. If the user says "you decide", pick defaults and list them.
+2. Never pick a design, look, font, colour or reference alone: search Heliodor (references, assets and tools with domain "design": font pairings, colour palettes, real websites, logos, design systems) and let the user choose from what you show.
+3. Then load the heliodor skill and check Heliodor for tested code, playbooks, review checks, tools and assets before building common pieces.

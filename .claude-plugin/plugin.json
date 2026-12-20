@@ -1,7 +1,7 @@
 {
   "name": "heliodor",
-  "version": "1.1.0",
-  "description": "Check a library of tested features, playbooks, review checks, tools and game assets before Claude Code builds common code from scratch. Adds the Heliodor skill, which decides when the library helps, and the Heliodor MCP server.",
+  "version": "1.2.0",
+  "description": "Check a library of tested features, playbooks, review checks, tools and game assets and design references before Claude Code builds common code from scratch. Adds the Heliodor skill, which decides when the library helps, and the Heliodor MCP server.",
   "author": {
     "name": "Dielli Rexhaj",
     "url": "https://diellirexhaj.pages.dev"
