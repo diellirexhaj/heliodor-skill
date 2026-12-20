@@ -21,6 +21,8 @@ In Claude Code:
 
 Restart Claude Code. The `heliodor` skill and the `heliodor` MCP server are then available.
 
+Claude Code estimates the plugin adds about 110 tokens to each session; the full skill instructions, about 570 tokens, load only when the skill is used. (`claude plugin details heliodor@heliodor`)
+
 ### Only the skill
 
 ```bash
