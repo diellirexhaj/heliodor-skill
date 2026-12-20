@@ -1,0 +1,15 @@
+{
+  "name": "heliodor",
+  "owner": { "name": "Dielli Rexhaj", "url": "https://heliodor.app" },
+  "metadata": { "description": "The Heliodor plugin for Claude Code: tested features, playbooks and security review checks." },
+  "plugins": [
+    {
+      "name": "heliodor",
+      "source": "./",
+      "description": "Check tested features, playbooks and security review checks before building common code from scratch.",
+      "version": "1.0.0",
+      "homepage": "https://heliodor.app/claude-code-skill",
+      "category": "development"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "heliodor": { "type": "http", "url": "https://heliodor.app/mcp" }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "name": "heliodor",
+  "version": "1.0.0",
+  "description": "Check a library of tested features, step-by-step playbooks and security review checks before Claude Code builds common code from scratch. Adds the Heliodor skill and the Heliodor MCP server.",
+  "author": {
+    "name": "Dielli Rexhaj",
+    "url": "https://diellirexhaj.pages.dev"
+  },
+  "homepage": "https://heliodor.app/claude-code-skill",
+  "repository": "https://github.com/diellirexhaj/heliodor-skill",
+  "license": "MIT",
+  "keywords": [
+    "claude-code",
+    "skill",
+    "mcp",
+    "security",
+    "code-reuse",
+    "tokens",
+    "rate-limiting",
+    "authentication"
+  ],
+  "icon": ".claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://heliodor.app/privacy"
+}
